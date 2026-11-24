@@ -116,6 +116,16 @@
   summary: réafficher le sous-titre « Glissez-déposez pour jouer ! » des Compétences quand les puces seront déplaçables (épopée 6).
   evidence: la consigne est masquée en 3.3 car aucune interaction n'existe encore.
 
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-5-francais-et-anglais.md`
+  summary: Publier `selecteurLangue` (FR « Langue », EN « Language ») dans le dataset Sanity prod ; fait dans dev le 2026-12-18.
+  evidence: `versSiteVue` échoue au build si la chaîne EN manque ; le contenu migré l'ajoute mais rien n'est publié en prod.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-5-francais-et-anglais.md`
+  summary: Donner un nom accessible complet (Français / English) aux liens du sélecteur de Langue.
+  evidence: Les liens affichent « FR » et « EN » ; le catalogue uiStrings n'a pas les noms de langue.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-5-francais-et-anglais.md`
+  summary: Titre par Langue, meta description et balises og:locale/og:url dans le `<head>`.
+  evidence: `<title>` vaut `site.nom` dans les deux Langues, sans description ni Open Graph (antérieur à la 3.5).
+
 ## Deferred from: code review of spec-10-4-page-fondations-generee-depuis-les-tokens.md (2026-11-26)
 
 - axe sur la page `Fondations/Tokens` n'est vérifié qu'en local : `npm run test:stories` n'est pas dans la CI ; à câbler en story 10.6.
