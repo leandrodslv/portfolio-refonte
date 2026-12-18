@@ -86,7 +86,8 @@
   "overrides": {
     "@vercel/routing-utils": {
       "path-to-regexp": "6.3.0"
-    }
+    },
+    "tar": "^8.1.9"
   },
   "browserslist": [
     "last 2 Chrome versions",
