@@ -129,3 +129,7 @@
 ## Deferred from: code review of spec-10-4-page-fondations-generee-depuis-les-tokens.md (2026-11-26)
 
 - axe sur la page `Fondations/Tokens` n'est vérifié qu'en local : `npm run test:stories` n'est pas dans la CI ; à câbler en story 10.6.
+
+- source_spec: none
+  summary: Comparaison visuelle des stories signalée sur la pull request (dernier critère de la story 10.6).
+  evidence: Scindé de la story 10.6 (décision de Léandro, 2026-12-18) : elle exige un outil de captures gratuit (AD-16) et le stockage de références, donc un choix d'architecture distinct de la CI a11y et du déploiement Pages.

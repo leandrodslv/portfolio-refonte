@@ -12,7 +12,7 @@ Les îlots continuent d'importer depuis `react`. Le framework Storybook est `@st
 
 La barre d'outils propose le Thème (`data-theme`), la Langue FR/EN (`lang`) et deux largeurs, mobile 320 px et bureau. Les textes des stories viennent de `src/fixtures/ui-strings.ts`, typées sur `UiStrings` : aucune chaîne littérale dans une story. Pour ajouter un texte, déclarer sa clé dans `CleStory` et ses deux langues.
 
-`npm run test:stories` exécute chaque story dans Chromium (addon-vitest) : il échoue sur une violation axe (`a11y.test: 'error'`) ou sur un défilement horizontal à 320 px. Il est séparé de `npm test` car il lance un navigateur ; son câblage dans la CI relève de la story 10.6.
+`npm run test:stories` exécute chaque story dans Chromium (addon-vitest) : il échoue sur une violation axe (`a11y.test: 'error'`) ou sur un défilement horizontal à 320 px. Il est séparé de `npm test` car il lance un navigateur ; il tourne dans la CI par le job `stories`, requis par `ci-ok`.
 
 ## Composants `.astro`
 
@@ -37,7 +37,7 @@ Chaque primitive a deux fichiers frères :
 
 `import rendus from './X.astro?variants'` rend chaque variante en FR et en EN, avec le CSS du composant. Chaque story affiche une matrice 3 Thèmes × 2 Langues ; les identifiants sont suffixés pour rester uniques. Le zoom de texte à 200 % se règle dans la barre d'outils (viewport de 640 px, soit un écran de 1280 px zoomé). `prefers-contrast: more` et `forced-colors: active` sont émulés par le navigateur de test (CDP Chromium) ; en Storybook interactif, l'émulation n'est pas disponible : utiliser l'émulation de rendu des outils du navigateur.
 
-`src/components/ui/stories.test.ts` (dans `npm test`) échoue si une primitive n'a pas son fichier de variantes ou de stories, ou si une variante déclarée n'a pas sa story. Le câblage de `test:stories` dans la CI relève de la story 10.6.
+`src/components/ui/stories.test.ts` (dans `npm test`) échoue si une primitive n'a pas son fichier de variantes ou de stories, ou si une variante déclarée n'a pas sa story.
 
 Écarts de contraste Terminal conservés par fidélité : le contrôle `color-contrast` est désactivé dans les stories Button et Select (voir `docs/ajustements-visuels.md`).
 
@@ -61,6 +61,18 @@ Les textes de la page sont dans `textesFondations` (`src/fixtures/ui-strings.ts`
 ## Règle de composition
 
 Toute story ou correction qui touche l'interface (`fix/*` compris) réutilise une primitive du kit ou, à défaut, l'ajoute au kit : entrée dans `design-system/components.md`, fichier `X.variants.ts` et `X.stories.tsx`. Elle ne crée jamais de composant d'interface en double : une correction se fait à un seul endroit. `design-system/README.md` renvoie vers `components.md`, source de vérité du kit.
+
+## Publication en ligne (story 10.6)
+
+Adresse : https://leandrodslv.github.io/portfolio-refonte/
+
+Le workflow `.github/workflows/storybook-pages.yml` construit `build-storybook` et le déploie sur GitHub Pages à chaque push sur `dev`. Les permissions `pages: write` et `id-token: write` ne sont données qu'au job de déploiement ; le build n'a accès à aucun secret ni variable. Deux réglages du dépôt sont faits à la main, jamais par le workflow : la source de Pages (« GitHub Actions », Settings > Pages) et la règle de branches de l'environnement `github-pages`, qui doit autoriser `dev` en plus de `main` (Settings > Environments). Sans la seconde, le déploiement depuis `dev` est refusé. `workflow_dispatch` permet de rejouer un déploiement raté. Le dépôt est public (vérifié le 2026-12-18), donc le catalogue publié l'est aussi.
+
+Le catalogue n'a pas vocation à être indexé : `.storybook/preview-head.html` et `.storybook/manager-head.html` ajoutent `<meta name="robots" content="noindex">` à `iframe.html` et `index.html`, et `.storybook/public/robots.txt` (`Disallow: /`) est copié dans le build.
+
+Limite connue : un site de projet Pages est servi sous `/portfolio-refonte/`, et les moteurs ne lisent que le `robots.txt` à la racine du domaine. Le `robots.txt` publié est donc sans effet ; la meta `noindex` est le contrôle effectif.
+
+`src/storybook-publication.test.ts` vérifie le workflow (déclencheur, permissions, SHA épinglés, aucun secret), la meta, le `robots.txt` et la présence de `stories` dans `ci-ok` ; il inspecte aussi le build (meta, `robots.txt`, absence de nom de secret dans les `.html`, `.js` et `.json`) : il est ignoré en local sans build, et obligatoire quand `STORYBOOK_BUILD_REQUIS=1`, positionné par le job `build-storybook` de la CI et par le workflow Pages.
 
 ## Compatibilité Preact des bibliothèques React-only
 

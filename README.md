@@ -23,7 +23,7 @@ npm run build        # build statique
 | `npm test` | tests Vitest (fonctions, composants) |
 | `npm run test:e2e` | tests Playwright (build, hydratation, CSP, budget JS, indexation) |
 | `npm run format:check` | vérification Prettier |
-| `npm run storybook` | Storybook |
+| `npm run storybook` | Storybook (en ligne : https://leandrodslv.github.io/portfolio-refonte/, déployé depuis `dev`, non indexé) |
 
 Les hooks Husky et la CI (`ci-ok`) exigent lint, typecheck et tests verts avant toute fusion.
 

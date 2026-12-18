@@ -2,13 +2,14 @@
 
 Le workflow `.github/workflows/ci.yml` s'exécute sur chaque pull request et sur les push `main` et `dev`. Le check agrégé `ci-ok` échoue si un job requis échoue ; il est obligatoire avec `PR Title` et `fix-needs-test` sur `main` et `dev`. Le test `src/ci.test.ts` échoue si un job est ajouté sans figurer dans `needs` de `ci-ok`.
 
-| Job                                                               | Contrôle                                                                                                               |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `format`, `lint`, `typecheck`, `test`, `build`, `build-storybook` | qualité de base                                                                                                        |
-| `e2e`                                                             | Playwright : fumée, en-têtes et CSP, indexation, **axe** (`tests/a11y/`, WCAG 2.0 à 2.2 A et AA sur la Page d'accueil) |
-| `budget-js`                                                       | JS initial de la Page d'accueil sous 70 Ko brotli (qualité 4) ; l'échec affiche `JS initial : X Ko, budget 70 Ko`      |
-| `lighthouse`                                                      | Lighthouse CI sur un build `VERCEL_ENV=production`, 3 passes ; rapport en artefact `lighthouse-report`                 |
-| `audit`, `semgrep`, `secrets`                                     | dépendances, SAST, secrets                                                                                             |
+| Job                                                               | Contrôle                                                                                                                                          |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format`, `lint`, `typecheck`, `test`, `build`, `build-storybook` | qualité de base                                                                                                                                   |
+| `e2e`                                                             | Playwright : fumée, en-têtes et CSP, indexation, **axe** (`tests/a11y/`, WCAG 2.0 à 2.2 A et AA sur la Page d'accueil)                            |
+| `stories`                                                         | `npm run test:stories` : axe et clavier sur chaque story, 3 Thèmes × 2 Langues (Chromium) ; un composant qui casse l'accessibilité bloque `ci-ok` |
+| `budget-js`                                                       | JS initial de la Page d'accueil sous 70 Ko brotli (qualité 4) ; l'échec affiche `JS initial : X Ko, budget 70 Ko`                                 |
+| `lighthouse`                                                      | Lighthouse CI sur un build `VERCEL_ENV=production`, 3 passes ; rapport en artefact `lighthouse-report`                                            |
+| `audit`, `semgrep`, `secrets`                                     | dépendances, SAST, secrets                                                                                                                        |
 
 ## Seuils Lighthouse
 
