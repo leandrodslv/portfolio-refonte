@@ -13,12 +13,13 @@ Chaque ligne cite `thème/paire` ; le test `src/components/ui/kit.test.ts` exige
 
 Ils ne sont pas mesurés par le test de contraste ; ils sont consignés pour l'audit manuel.
 
-| Élément                                   | Constat                                                                                                    | Décision                                                           |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Badge de catégorie et étiquettes de carte | texte de 10 px et 9 px                                                                                     | Conservé (tokens `--text-2xs`, `--text-3xs`).                      |
-| Sous-titres, étiquettes Terminal          | opacité 60 à 80 % (`--opacity-muted`, `--opacity-soft`, `--tag-opacity`) : contraste réduit                | Conservé ; les opacités passent à 1 avec `prefers-contrast: more`. |
-| Survol du basculeur                       | fond `--color-yellow-soft` (jaune clair) dans les trois Thèmes, texte vert en Terminal                     | Conservé.                                                          |
-| Focus                                     | contour de 3 px visible **seulement au clavier** (`:focus-visible`) : ajout non présent dans l'ancien site | Ajout nécessaire (WCAG 2.4.7), sans effet à la souris.             |
+| Élément                                   | Constat                                                                                                    | Décision                                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Badge de catégorie et étiquettes de carte | texte de 10 px et 9 px                                                                                     | Conservé (tokens `--text-2xs`, `--text-3xs`).                                         |
+| Sous-titres, étiquettes Terminal          | opacité 60 à 80 % (`--opacity-muted`, `--opacity-soft`, `--tag-opacity`) : contraste réduit                | Conservé ; les opacités passent à 1 avec `prefers-contrast: more`.                    |
+| Pied de page (titres de colonne, bio)     | opacité `--opacity-muted` : contraste de 4,41:1 (Terminal) et 3,33:1 (Wireframe), sous 4,5:1               | Conservé par fidélité ; contrôle `color-contrast` désactivé dans la story PiedDePage. |
+| Survol du basculeur                       | fond `--color-yellow-soft` (jaune clair) dans les trois Thèmes, texte vert en Terminal                     | Conservé.                                                                             |
+| Focus                                     | contour de 3 px visible **seulement au clavier** (`:focus-visible`) : ajout non présent dans l'ancien site | Ajout nécessaire (WCAG 2.4.7), sans effet à la souris.                                |
 
 ## Formulaires (story 11.3)
 

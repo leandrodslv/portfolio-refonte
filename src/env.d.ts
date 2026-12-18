@@ -9,3 +9,8 @@ declare module '*.astro?variants' {
   const rendus: Record<string, { fr: string; en: string }>
   export default rendus
 }
+
+declare module '*.astro?vues' {
+  const rendus: Record<string, { fr: string; en: string }>
+  export default rendus
+}

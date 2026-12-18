@@ -21,7 +21,7 @@
 
 ## Storybook
 
-`npm run storybook` (port 6006) documente les composants et îlots avec le sélecteur de Thème (pop, terminal, wireframe) et l'addon a11y en mode `error`. Chaque îlot a une story par état ; `npm run build-storybook` fait partie de la CI.
+`npm run storybook` (port 6006) documente les composants et îlots avec le sélecteur de Thème (pop, terminal, wireframe) et l'addon a11y en mode `error`. Chaque îlot a une story par état ; `src/couverture-stories.test.ts` échoue pour tout composant ou îlot sans story, hors liste d'exceptions justifiées (voir `docs/storybook.md`) ; `npm run build-storybook` fait partie de la CI.
 
 ## Couverture (stratégie ratchet)
 
