@@ -15,6 +15,7 @@ const FR: Omit<VuesComposants, 'locale'> = {
     nom: 'Léandro Da Silva',
     evitement: 'Aller au contenu',
     navigationPrincipale: 'Navigation principale',
+    selecteurLangue: 'Langue',
     navigation: {
       projets: 'Projets',
       parcours: 'Parcours',
@@ -52,6 +53,7 @@ const EN: Omit<VuesComposants, 'locale'> = {
     nom: 'Léandro Da Silva',
     evitement: 'Skip to content',
     navigationPrincipale: 'Main navigation',
+    selecteurLangue: 'Language',
     navigation: {
       projets: 'Projects',
       parcours: 'Journey',

@@ -22,6 +22,10 @@ const EXCEPTIONS: Record<string, string> = {
     'Section de contenu Sanity : couverte par les tests de la page et le test visuel',
   'components/ContactSection.astro':
     'Section de contenu Sanity : couverte par les tests de la page et le test visuel',
+  'components/SelecteurLangue.astro':
+    'rendu dans la barre de navigation : couvert par les stories de Navbar (Langues FR et EN)',
+  'components/Seo.astro':
+    'balises du <head> sans rendu visible : couvert par Seo.test.ts et les tests e2e de langue',
   'islands/Compteur.tsx': 'îlot d’essai de l’hydratation (AD-1), absent du Site',
 }
 
