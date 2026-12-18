@@ -44,6 +44,7 @@ tests/            # a11y, visuel, en-têtes, e2e
 ## Tests et qualité (voir `docs/TESTING-RULES.md`)
 
 - **Chaque bug corrigé produit un test qui échoue avant le correctif et passe après.**
+- Une story BMAD qui ajoute un composant ou change son rendu n'est pas terminée sans ses stories Storybook d'états et leur test a11y au vert (`npm test` et `npm run test:stories`) : définition dans `docs/storybook.md`.
 - Une fonctionnalité n'est pas terminée tant que ses tests ne passent pas ; `npm test`, `npm run lint` et `npm run typecheck` doivent être verts avant tout commit.
 - Aucune PR n'est fusionnée dans `main` si la CI échoue (NFR-3). En cas de conflit, la fidélité visuelle l'emporte sur Lighthouse, l'écart est consigné.
 

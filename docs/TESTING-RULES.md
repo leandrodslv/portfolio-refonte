@@ -21,7 +21,7 @@
 
 ## Storybook
 
-`npm run storybook` (port 6006) documente les composants et îlots avec le sélecteur de Thème (pop, terminal, wireframe) et l'addon a11y en mode `error`. Chaque îlot a une story par état ; `src/couverture-stories.test.ts` échoue pour tout composant ou îlot sans story, hors liste d'exceptions justifiées (voir `docs/storybook.md`) ; `npm run build-storybook` fait partie de la CI.
+`npm run storybook` (port 6006) documente les composants et îlots avec le sélecteur de Thème (pop, terminal, wireframe) et l'addon a11y en mode `error`. Chaque îlot a une story par état ; `src/couverture-stories.test.ts` échoue pour tout composant ou îlot sans story, hors liste d'exceptions justifiées (voir `docs/storybook.md`) ; `npm run build-storybook` et `npm run test:stories` (job `stories`) font partie de la CI. **Définition de terminé :** une story BMAD qui ajoute un composant ou change son rendu livre ses stories Storybook d'états et leur test a11y au vert (`npm test` et `npm run test:stories`) ; définition complète et mode d'emploi dans `docs/storybook.md`.
 
 ## Couverture (stratégie ratchet)
 
