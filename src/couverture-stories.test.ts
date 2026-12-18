@@ -40,7 +40,9 @@ function aUneStory(fichier: string): boolean {
 
 function listeIcones(nom: string): string[] {
   const vues = readFileSync(new URL('components/Icone.vues.ts', racine), 'utf8')
-  const liste = new RegExp(`${nom} = \\[([\\s\\S]*?)\\] as const`).exec(vues)?.[1]
+  const debut = vues.indexOf(`${nom} = [`)
+  const fin = vues.indexOf('] as const', debut)
+  const liste = debut === -1 || fin === -1 ? undefined : vues.slice(debut, fin)
   expect(liste, `${nom} introuvable dans Icone.vues.ts`).toBeTruthy()
   const noms = [...(liste ?? '').matchAll(/'([\w-]+)'/g)].map((m) => m[1] ?? '')
   expect(noms.length, `${nom} est vide`).toBeGreaterThan(0)
