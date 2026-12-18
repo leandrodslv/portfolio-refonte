@@ -8,8 +8,9 @@ const lire = (nom: string) => readFileSync(new URL(nom, dossier), 'utf8')
 describe('configuration Storybook', () => {
   it('ne contient aucune valeur de design en dur', () => {
     const interdit = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(|box-shadow|\bborder\b|\d(ms|s)\b/i
-    for (const nom of readdirSync(dossier)) {
-      expect(lire(nom), nom).not.toMatch(interdit)
+    const fichiers = readdirSync(dossier, { withFileTypes: true }).filter((e) => e.isFile())
+    for (const { name } of fichiers) {
+      expect(lire(name), name).not.toMatch(interdit)
     }
   })
 
