@@ -58,6 +58,10 @@ Les tokens de `:root` qui citent un autre token (`--focus-color: var(--text)`) s
 
 Les textes de la page sont dans `textesFondations` (`src/fixtures/ui-strings.ts`, FR et EN). Les tokens gardent l'ordre du fichier, pour que les échelles se lisent dans l'ordre. Les durées, dimensions et effets n'ont pas d'échantillon animé ou visuel : seule leur valeur est affichée.
 
+## Règle de composition
+
+Toute story ou correction qui touche l'interface (`fix/*` compris) réutilise une primitive du kit ou, à défaut, l'ajoute au kit : entrée dans `design-system/components.md`, fichier `X.variants.ts` et `X.stories.tsx`. Elle ne crée jamais de composant d'interface en double : une correction se fait à un seul endroit. `design-system/README.md` renvoie vers `components.md`, source de vérité du kit.
+
 ## Compatibilité Preact des bibliothèques React-only
 
 À compléter avant le premier usage d'une bibliothèque dans un îlot.
