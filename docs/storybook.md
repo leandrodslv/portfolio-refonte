@@ -18,6 +18,16 @@ La barre d'outils propose le Thème (`data-theme`), la Langue FR/EN (`lang`) et 
 
 Un composant `.astro` sans props s'affiche par HTML pré-rendu (AD-19) : `import html from './Composant.astro?html'`. Le plugin vit dans `.storybook/astro-html.ts`.
 
+## Composants de contenu et îlots (story 10.5)
+
+`import rendus from './X.astro?vues'` rend un composant `.astro` qui reçoit des vues de contenu (`SiteVue`, `HeroVue`, `PiedVue`), en FR et EN, avec son CSS. Le plugin lit le fichier frère `X.vues.ts` (une fonction par état, qui reçoit `VuesComposants` et renvoie `{ props, slots }`) et `src/fixtures/composants-vues.ts` (textes FR/EN, jamais d'appel Sanity). Le rendu du kit (`?variants`) ne change pas. Les stories utilisent `histoire` : matrice 3 Thèmes × 2 Langues.
+
+Le `<script>` d'un composant n'est pas exécuté dans le HTML pré-rendu : la story `Navbar` appelle `initialiserMenus()` dans sa `play`. Ses états sont repos, focus, menu fermé, menu ouvert, et `Clavier` vérifie Tab, Entrée, Espace et Échap (focus rendu au bouton). `StatusMessage` vérifie `role="status"` (succès) et `role="alert"` (erreur), qui portent l'annonce `aria-live`.
+
+Le contrôle `landmark-unique` est désactivé pour Hero, Navbar et PiedDePage : la matrice répète le même repère six fois sur une page, il est unique sur le Site. Le contrôle `color-contrast` est désactivé pour PiedDePage (opacité de fidélité, voir `docs/ajustements-visuels.md`).
+
+`src/couverture-stories.test.ts` (dans `npm test`) parcourt `src/components/` (hors `ui/`, couvert par `stories.test.ts`) et `src/islands/`. Il échoue, en nommant le composant, si un `.astro` ou `.tsx` n'a pas de `*.stories.*` et n'est pas dans la liste `EXCEPTIONS` ; il échoue aussi pour une exception périmée (fichier absent ou story ajoutée) ou sans raison écrite. Exceptions : `Accueil`, `Gabarit`, `EssaiContenu`, `Compteur` et les six Sections de contenu (Projets, Parcours, Competences, Services, APropos, Contact), chacune avec sa raison dans le fichier. Le sélecteur de Thème, la Fenêtre de projet et le formulaire n'existent pas encore (épopées 5 et 6) : leurs stories viendront avec eux. Un nom d'icône ajouté à `Icone.astro` doit l'être aussi dans `Icone.vues.ts`, sinon le même test échoue.
+
 ## Primitives du kit (`src/components/ui/`)
 
 Chaque primitive a deux fichiers frères :

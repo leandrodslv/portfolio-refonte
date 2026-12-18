@@ -1,12 +1,14 @@
 import { getViteConfig } from 'astro/config'
 import { createServer, type Plugin, type ViteDevServer } from 'vite'
-import type { Variantes } from '../src/components/ui/kit-types'
-import type { Textes } from '../src/fixtures/kit-strings'
+import type { Cas } from '../src/components/ui/kit-types'
+import type { Locale } from '../src/lib/localizedPath'
 
 const PREFIXE = '\0astro-html:'
 const SUFFIXE = '?html'
 const SUFFIXE_VARIANTES = '?variants'
 const PREFIXE_VARIANTES = '\0astro-variants:'
+const SUFFIXE_VUES = '?vues'
+const PREFIXE_VUES = '\0astro-vues:'
 const LOCALES = ['fr', 'en'] as const
 
 let serveur: Promise<ViteDevServer> | undefined
@@ -57,25 +59,33 @@ async function collecterStyles(
 
 type Rendu = Record<(typeof LOCALES)[number], string>
 
-export async function rendreVariantes(fichier: string): Promise<Record<string, Rendu>> {
+interface Source {
+  frere: string
+  fixture: string
+}
+
+const SOURCE_VARIANTES: Source = { frere: '.variants.ts', fixture: '/src/fixtures/kit-strings.ts' }
+const SOURCE_VUES: Source = { frere: '.vues.ts', fixture: '/src/fixtures/composants-vues.ts' }
+
+async function rendreCas(fichier: string, source: Source): Promise<Record<string, Rendu>> {
   serveur ??= creer()
   const vite = await serveur
   const { experimental_AstroContainer: AstroContainer } =
     await vite.ssrLoadModule('astro/container')
   const composant = await vite.ssrLoadModule(fichier)
-  const frere = fichier.replace(/\.astro$/, '.variants.ts')
+  const frere = fichier.replace(/\.astro$/, source.frere)
   let definition: Record<string, unknown>
   try {
     definition = await vite.ssrLoadModule(frere)
   } catch (cause) {
-    throw new Error(`Fichier de variantes introuvable ou invalide : ${frere}`, { cause })
+    throw new Error(`Fichier ${source.frere} introuvable ou invalide : ${frere}`, { cause })
   }
-  const variantes: Variantes = definition['default']
+  const variantes: Record<string, (donnees: unknown) => Cas> = definition['default']
   if (typeof variantes !== 'object' || variantes === null) {
     throw new Error(`Export par défaut absent : ${frere}`)
   }
-  const fixture = await vite.ssrLoadModule('/src/fixtures/kit-strings.ts')
-  const fabrique: (locale: (typeof LOCALES)[number]) => Textes = fixture['default']
+  const fixture = await vite.ssrLoadModule(source.fixture)
+  const fabrique: (locale: Locale) => unknown = fixture['default']
   const conteneur = await AstroContainer.create()
   const styles = await collecterStyles(vite, fichier)
   const rendus: Record<string, Rendu> = {}
@@ -91,11 +101,25 @@ export async function rendreVariantes(fichier: string): Promise<Record<string, R
   return rendus
 }
 
+export function rendreVariantes(fichier: string): Promise<Record<string, Rendu>> {
+  return rendreCas(fichier, SOURCE_VARIANTES)
+}
+
+export function rendreVues(fichier: string): Promise<Record<string, Rendu>> {
+  return rendreCas(fichier, SOURCE_VUES)
+}
+
 export function astroHtml(): Plugin {
   return {
     name: 'astro-html',
     enforce: 'pre',
     async resolveId(source, importer) {
+      if (source.endsWith('.astro' + SUFFIXE_VUES)) {
+        const chemin = source.slice(0, -SUFFIXE_VUES.length)
+        const resolu = await this.resolve(chemin, importer, { skipSelf: true })
+        if (!resolu) throw new Error(`Composant Astro introuvable : ${chemin}`)
+        return PREFIXE_VUES + resolu.id
+      }
       if (source.endsWith('.astro' + SUFFIXE_VARIANTES)) {
         const chemin = source.slice(0, -SUFFIXE_VARIANTES.length)
         const resolu = await this.resolve(chemin, importer, { skipSelf: true })
@@ -109,6 +133,14 @@ export function astroHtml(): Plugin {
       return PREFIXE + resolu.id
     },
     async load(id) {
+      if (id.startsWith(PREFIXE_VUES)) {
+        const fichier = id.slice(PREFIXE_VUES.length)
+        this.addWatchFile(fichier)
+        this.addWatchFile(fichier.replace(/\.astro$/, '.vues.ts'))
+        this.addWatchFile(`${process.cwd()}/src/fixtures/composants-vues.ts`)
+        const rendus = await rendreVues(fichier)
+        return `export default ${JSON.stringify(rendus)}`
+      }
       if (id.startsWith(PREFIXE_VARIANTES)) {
         const fichier = id.slice(PREFIXE_VARIANTES.length)
         this.addWatchFile(fichier)
