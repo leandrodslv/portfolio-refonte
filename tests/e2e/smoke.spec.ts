@@ -52,7 +52,9 @@ test('le lien d’évitement mène au contenu et chaque lien du menu atteint sa 
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('main')).toBeVisible()
   const liens = page.getByRole('navigation').getByRole('link')
-  expect(await liens.count()).toBe(4)
+  expect(await liens.count()).toBe(6)
+  await expect(page.getByRole('group').getByRole('link')).toHaveCount(2)
+  await expect(page.locator('nav a[href*="#"]')).toHaveCount(4)
   for (const href of ['#work', '#journey', '#skills', '#contact']) {
     const lien = page.locator(`nav a[href$="${href}"]`)
     await lien.click()
