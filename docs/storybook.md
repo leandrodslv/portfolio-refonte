@@ -2,6 +2,24 @@
 
 Storybook rend les îlots avec Preact, comme la production (AD-7 : alias `react` et `react-dom` vers `preact/compat`).
 
+## Mode d'emploi
+
+**Commandes.** `npm run storybook` ouvre le catalogue sur le port 6006. `npm run build-storybook` le construit dans `storybook-static/`. `npm run test:stories` exécute chaque story dans Chromium (axe, clavier) ; il tourne dans la CI par le job `stories`.
+
+**Où mettre une story.** À côté du composant, dans son dossier (`src/components/`, `src/components/ui/` ou `src/islands/`) : `X.stories.tsx`, avec un titre `Kit UI/X`, `Composants/X` ou `Islands/X` (convention, non contrôlée par un test ; `RobotsMeta` garde son ancien titre `Components/RobotsMeta`). Les primitives de `src/components/ui/` ont aussi `X.variants.ts`, les composants de contenu `X.vues.ts`. Les textes viennent des fixtures (`src/fixtures/`), jamais d'une chaîne littérale.
+
+**Ajouter un état.** Pour une primitive, ajouter une fonction dans `X.variants.ts` et exporter la story correspondante (`histoire(rendus, 'nom')`) ; pour un composant de contenu, une fonction dans `X.vues.ts` ; pour un îlot, une story avec ses `args`. Un état interactif (focus, ouvert, erreur) se vérifie dans une `play` ; références : `Navbar.stories.tsx` (focus, menu ouvert, clavier) et `StatusMessage.stories.tsx` (rôles `status` et `alert`). Les tests de couverture (`npm test`) échouent si une variante ou un composant n'a pas sa story.
+
+**Composant `.astro`.**
+
+1. Sans props : `import html from './X.astro?html'` (section « Composants `.astro` »).
+2. Primitive du kit, avec props : `X.variants.ts` et `import rendus from './X.astro?variants'`.
+3. Composant qui reçoit du contenu (`SiteVue`, `HeroVue`…) : `X.vues.ts` et `import rendus from './X.astro?vues'`.
+
+Dans tous les cas, lancer `npm run test:stories` (une première fois, `npx playwright install chromium`) et corriger toute violation axe. Désactiver une règle pour une story est un dernier recours : le justifier dans un commentaire de la story et, pour un écart de fidélité visuelle, le consigner dans `docs/ajustements-visuels.md` (comme pour Button, Select et PiedDePage).
+
+**Définition de terminé.** Une story BMAD qui ajoute un composant, ou qui change son rendu (structure, texte ou style), n'est pas terminée sans ses stories Storybook d'états et leur test a11y vert : `npm test` (couverture) et `npm run test:stories` (axe, clavier), tous deux requis par la CI. Un composant sans story figure dans `EXCEPTIONS` de `src/couverture-stories.test.ts`, avec sa raison. Ce paragraphe est la référence : `CLAUDE.md` et `docs/TESTING-RULES.md` y renvoient.
+
 ## Alias
 
 L'alias est défini une seule fois dans `config/preact-alias.mjs`. Il est lu par `astro.config.mjs`, `vitest.config.ts` et `.storybook/main.ts`. `tsconfig.json` ne peut pas importer ce fichier : ses `paths` et son `jsxImportSource` sont donc recopiés, et `src/islands/preact.test.tsx` échoue s'ils divergent.
